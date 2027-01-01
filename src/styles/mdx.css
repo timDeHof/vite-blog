@@ -94,3 +94,14 @@ article > p {
 .prose :where([data-rehype-pretty-code-figure]):not(:where([class~="not-prose"] *)) {
   @apply my-0 max-w-none w-full;
 }
+
+/* The typography plugin adds backticks around inline code */
+.prose :where(code)::before,
+.prose :where(code)::after {
+  content: none !important;
+}
+
+/* The figure around a code block already has the border */
+[data-rehype-pretty-code-figure] pre {
+  border: 0 !important;
+}

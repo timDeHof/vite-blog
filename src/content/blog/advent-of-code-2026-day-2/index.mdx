@@ -1,0 +1,101 @@
+---
+title: "Advent of Code 2026, Day 2: Fulminating Farmland"
+description: "I followed a robot around a ring of six colored waypoints, then reordered its program so every move went as far as possible."
+date: 2026-12-02
+tags: ["advent-of-code","typescript","simulation","modular-arithmetic","greedy"]
+published: true
+---
+
+Spoilers: this post includes my full solution.
+
+[Advent of Code 2026, Day 2](https://adventofcode.com/2026/day/2)
+
+The robot walks past waypoints in six colors that repeat forever: red, orange, yellow, green, blue and violet. Each letter in the program tells it to go to the next waypoint of that color. Part 1 asks how far it travels in total.
+
+The track never ends, but the colors repeat every 6 steps, so I only track where the robot is inside one loop. `WAYPOINTS` is the string `"roygbv"`, and the robot's position is an index into it, from 0 to 5. It starts at 0, which is red.
+
+`distanceTo` finds how far the next waypoint of a color is. The distance is `(target - pos + 6) % 6`. Adding 6 before the `%` keeps the result from going negative when the target is behind the robot. A result of 0 means the robot is already on that color. It still has to move to the next one, so a 0 becomes a full loop of 6.
+
+`totalDistance` walks through the program one letter at a time. It adds each step to the total and moves the robot to `(pos + step) % 6`.
+
+## Part 2: the farthest move first
+
+Part 2 lets me reorder the program, and the rule for the new order comes from the puzzle: before every move, pick the remaining color that sends the robot the farthest.
+
+`rearranged` builds that order. It first counts how many of each color the program has, in a `Map`. Then, until the counts are empty, it:
+
+- checks every color that is still left with `distanceTo`
+- adds the farthest one to the new order
+- moves the robot there
+- lowers that color's count, and deletes it at 0
+
+Two different colors are never the same distance away, so there is never a tie to break.
+
+Part 2 then runs the new order through the same `totalDistance` as Part 1. Both parts share `distanceTo`, so the ring math lives in one place.
+
+This day doesn't use any helpers from my `lib` folder. A string, a `Map` and the `%` operator were enough.
+
+## Shared code
+
+```ts
+const WAYPOINTS = "roygbv";
+const RING_SIZE = WAYPOINTS.length;
+
+function distanceTo(pos: number, color: string): number {
+  const target = WAYPOINTS.indexOf(color);
+  if (target === -1) throw new Error(`Unknown color: ${JSON.stringify(color)}`);
+  const steps = (target - pos + RING_SIZE) % RING_SIZE;
+  return steps === 0 ? RING_SIZE : steps;
+}
+
+function totalDistance(input: string): number {
+  let pos = 0; // robot starts at Red
+  let total = 0;
+  for (const color of input) {
+    const step = distanceTo(pos, color);
+    total += step;
+    pos = (pos + step) % RING_SIZE;
+  }
+  return total;
+}
+
+function rearranged(input: string): string {
+  const counts = new Map<string, number>();
+  for (const c of input) counts.set(c, (counts.get(c) ?? 0) + 1);
+
+  let pos = 0;
+  let order = "";
+
+  while (counts.size > 0) {
+    let best = "";
+    let bestDist = 0;
+
+    for (const color of counts.keys()) {
+      const d = distanceTo(pos, color);
+      if (d > bestDist) {
+        bestDist = d;
+        best = color;
+      }
+    }
+    order += best;
+    pos = (pos + bestDist) % RING_SIZE;
+
+    const left = counts.get(best)! - 1;
+    if (left === 0) counts.delete(best);
+    else counts.set(best, left);
+  }
+  return order;
+}
+```
+
+## Part 1
+
+```ts
+const part1 = totalDistance;
+```
+
+## Part 2
+
+```ts
+const part2 = (input: string) => totalDistance(rearranged(input));
+```

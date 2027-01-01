@@ -1,0 +1,70 @@
+---
+title: "Advent of Code 2026, Day 6: Obscured Airfield"
+description: "I stored the wiring as a map from each light to its neighbors, then peeled off the outer ring of lights again and again until only the middle one was left."
+date: 2026-12-06
+tags: ["advent-of-code","typescript","graph","parsing","hash-set"]
+published: true
+---
+
+Spoilers: this post includes my Part 1 solution. I have not solved Part 2 yet.
+
+[Advent of Code 2026, Day 6](https://adventofcode.com/2026/day/6)
+
+The lights sit in a square grid, but the manual lists them by ID and by wire, not by position. Part 1 asks for the ID of the light in the middle.
+
+`parse` turns the manual into a `Graph`, a `Map` from each light's ID to the `Set` of lights it is wired to. A wire works both ways, so `link` stores it on both lights. The `Set` also drops a wire that the manual lists twice, once from each end.
+
+I never rebuild the grid. The number of neighbors already says where a light sits:
+
+- A corner light has 2 neighbors.
+- A light on an edge has 3.
+- Every other light has 4.
+
+So the lights with fewer than 4 neighbors are exactly the outer ring. `part1` keeps a set `alive` of the lights still in the grid. Each round, it finds every light in `alive` with fewer than 4 neighbors in `alive`, and removes them. What is left is a grid two lights narrower, so the same rule finds its outer ring in the next round. When one light is left, it is the middle one.
+
+Two details matter:
+
+- It counts only neighbors still in `alive`. Counting all of them would never find the second ring, because those lights still have 4 neighbors in the full map.
+- It finds the whole ring before removing any of it. Removing lights during the scan would take neighbors away from the next ring partway through the round, and some of those lights would go a round early.
+
+Peeling ends with one light only because the grid has an odd side. My grid is 41 lights wide, so it takes 20 rounds.
+
+Another way is to find the four corners, the lights with 2 neighbors, and look for the light that is the same distance from all four. That needs a breadth-first search from each corner. Peeling needs no distances, so I used it.
+
+## Shared code
+
+```ts
+type Graph = Map<number, Set<number>>;
+
+function parse(input: string): Graph {
+  const g: Graph = new Map();
+  const link = (a: number, b: number) => {
+    if (!g.has(a)) g.set(a, new Set());
+    g.get(a)!.add(b);
+  };
+  for (const line of input.trim().split("\n")) {
+    const [a, rest] = line.split("-");
+    for (const b of rest!.split(",")) {
+      link(Number(a), Number(b));
+      link(Number(b), Number(a));
+    }
+  }
+  return g;
+}
+```
+
+## Part 1
+
+```ts
+const part1 = (input: string) => {
+  const g = parse(input);
+  let alive = new Set(g.keys());
+  while (alive.size > 1) {
+    const ring = [...alive].filter(
+      (n) => [...g.get(n)!].filter((m) => alive.has(m)).length < 4,
+    );
+    ring.forEach((n) => alive.delete(n));
+  }
+  return [...alive][0]!;
+};
+```

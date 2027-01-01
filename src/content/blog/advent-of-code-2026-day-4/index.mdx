@@ -1,0 +1,82 @@
+---
+title: "Advent of Code 2026, Day 4: Perilous Pier"
+description: "I found the fewest printer instructions for each damaged barcode by trying every pattern length until the known colors agreed, then ran the same search on all the lines joined into one barcode."
+date: 2026-12-04
+tags: ["advent-of-code","typescript","strings","modular-arithmetic","brute-force"]
+published: true
+---
+
+Spoilers: this post includes my full solution.
+
+[Advent of Code 2026, Day 4](https://adventofcode.com/2026/day/4)
+
+Each barcode is a row of colors, and a `?` marks a color nobody can read. The printer takes a list of instructions and repeats it until the barcode is long enough. Part 1 asks for the shortest list that prints every barcode, added up over all of them.
+
+With `p` instructions, the printer puts instruction `i % p` at position `i`. So a list of length `p` can print a barcode exactly when every known color with the same `i % p` is the same color. A `?` can be any color, so it never gets in the way.
+
+`fits` checks one length `p`. It keeps an array `seen` with one slot for each remainder `r`. The first known color with remainder `r` goes into `seen[r]`. If a later known color with that remainder is different, `p` can't work, and `fits` returns `false` straight away. `minInstructions` tries `p = 1, 2, 3, …` and returns the first `p` that `fits`.
+
+The search always ends. With `p` equal to the barcode's length, every position has its own remainder, so nothing can disagree.
+
+I tried every `p` in order instead of something cleverer for two reasons:
+
+- A `?` matches both `r` and `g`, but `r` doesn't match `g`. That breaks the usual fast way to find a string's smallest repeating pattern.
+- A `p` that works doesn't mean every larger `p` works. A barcode that repeats every 2 colors can fail with 3. So binary search on `p` would give wrong answers.
+
+The barcodes are short, so trying every `p` runs in a few milliseconds.
+
+`part1` splits the input with `lines` from my `lib/io` file and adds up `minInstructions` for each line with `sum` from my `lib/math` file.
+
+## Part 2: one long barcode
+
+Part 2 says the whole input is one barcode, and the newlines got in by mistake. The rule from Part 1 doesn't change, so `part2` joins the lines with `lines(input).join("")` and passes the result to `minInstructions`.
+
+The joined barcode is 20,000 colors long, so I checked whether trying every `p` was still fast enough. It finishes in about 5 milliseconds. A wrong `p` usually hits two different colors with the same remainder early, so `fits` returns `false` before reading most of the barcode. About a third of the colors are known, which makes those clashes common.
+
+Part 1 and Part 2 share `minInstructions`, so the search lives in one place.
+
+## Imports
+
+```ts
+import { lines } from "@lib/io";
+import { sum } from "@lib/math";
+```
+
+## Shared code
+
+```ts
+// Can a pattern of length p print input?
+function fits(input: string, p: number): boolean {
+  const seen: (string | undefined)[] = new Array(p);
+  for (let i = 0; i < input.length; i++) {
+    const c = input[i];
+    if (c === "?") continue;
+    const r = i % p;
+    if (seen[r] === undefined) {
+      seen[r] = c;
+    } else if (seen[r] !== c) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function minInstructions(input: string): number {
+  for (let p = 1; p <= input.length; p++) {
+    if (fits(input, p)) return p;
+  }
+  return input.length; // only reached for an empty string
+}
+```
+
+## Part 1
+
+```ts
+const part1 = (input: string) => sum(lines(input).map(minInstructions));
+```
+
+## Part 2
+
+```ts
+const part2 = (input: string) => minInstructions(lines(input).join(""));
+```
