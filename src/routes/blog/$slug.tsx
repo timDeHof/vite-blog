@@ -68,7 +68,7 @@ function BlogPost() {
 					<article className='lg:col-span-3 prose dark:prose-invert'>
 						{post.cover && <CoverImage src={post.cover.src} alt={post.title} />}
 						<h1 className='mb-2'>{post.title}</h1>
-						<div className='flex gap-2 mb-2'>
+						<div className='flex flex-wrap gap-2 mb-2'>
 							{post.tags?.map((tag: string) => <Tag key={tag} tag={tag} />)}
 						</div>
 						{post.description && (

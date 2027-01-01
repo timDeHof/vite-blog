@@ -16,6 +16,7 @@ export function cn(...inputs: ClassValue[]) {
 export const formatDate = (date: string) => {
   const options: Intl.DateTimeFormatOptions = {
     year: "numeric",
+    timeZone: "UTC", // Posts are dated at midnight UTC
     month: "long",
     day: "numeric",
   };
