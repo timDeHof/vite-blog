@@ -3,7 +3,7 @@ import { PostList } from "@/components/post-list"
 import { Tag } from "@/components/tag"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getAllTags, getPostsByTagSlug, sortTagsByCount } from "@/lib/utils"
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, redirect } from "@tanstack/react-router"
 import { slug } from "github-slugger"
 import { Helmet } from 'react-helmet-async'
 
@@ -72,7 +72,7 @@ export const Route = createFileRoute('/tags/$tag')({
       .includes(params.tag)
 
     if (!tagExists) {
-      throw new Error('Tag not found')
+      throw redirect({ to: '/tags' })
     }
 
     return null

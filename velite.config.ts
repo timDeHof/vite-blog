@@ -101,6 +101,10 @@ export default defineConfig({
     clean: false, // Disable clean to preserve manually copied images
   },
   collections: { posts },
+  // Unpublished posts stay in the repo, but not in the site, its tags or its download
+  prepare: (data) => {
+    data.posts = data.posts.filter((post) => post.published);
+  },
   mdx: {
     rehypePlugins: [
       rehypeSlug,
