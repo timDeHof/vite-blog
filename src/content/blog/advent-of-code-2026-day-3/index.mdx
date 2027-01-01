@@ -1,0 +1,111 @@
+---
+title: "Advent of Code 2026, Day 3: Foggy Forest"
+description: "I counted squares of trees in a grid with one loop over pairs of trees, where Part 1 keeps only the squares that aren't tilted."
+date: 2026-12-03
+tags: ["advent-of-code","typescript","grid","counting","brute-force"]
+published: true
+---
+
+Spoilers: this post includes my full solution.
+
+[Advent of Code 2026, Day 3](https://adventofcode.com/2026/day/3)
+
+Part 1 asks how many squares in the map have a tree at all four corners. A square can be any size, so small squares and large squares both count.
+
+My first try looped over the grid with `for (... of grid)`. That failed because my `Grid` class has no iterator. It has an `entries()` method instead, which yields each cell's position and value.
+
+My trick was to count each square from one corner only. Every square has exactly one top-left corner, so by starting squares only from their top-left corner, I never counted a square twice.
+
+For each tree, I tried every side length `k`, starting at 1. The other three corners were then:
+
+- top-right at `[r, c + k]`
+- bottom-left at `[r + k, c]`
+- bottom-right at `[r + k, c + k]`
+
+If all three were trees, that was one square. I stopped growing `k` once the bottom-right corner fell off the grid, because every larger square from that tree would be off the grid too.
+
+This checked every tree against every side length, which sounds slow. The map was small enough that it finished in a few milliseconds, so I kept the simple version.
+
+My first Part 1 used two parts of my `lib/grid` folder:
+
+- `parseGrid` read the map. I passed it a function that turned each cell into `true` for a tree and `false` for open ground.
+- `Grid` gave me `entries()` to visit each cell, `inBounds()` to stop at the edge, and `get()` to check a corner. `get()` returns `undefined` off the grid, so a missing corner never counted.
+
+## Part 2: tilted squares
+
+Part 2 counts the same squares, but now a square can be tilted at any angle. A side no longer has to go straight across.
+
+In Part 1, a side was always `[0, k]`, which means 0 rows down and `k` columns right. In Part 2 a side can be any vector `v = [a, b]`, meaning `a` rows down and `b` columns right. Trying every `a` and `b` from every tree would be slow, so I loop over pairs of trees instead. If `p` and `q` are both trees, `v = q - p` is a side that already has a tree at each end.
+
+To find the other two corners, I turn `v` a quarter turn clockwise. That turn is `[b, -a]`: swap the two numbers and negate the new second one. For example, `[0, 1]` points right and turns into `[1, 0]`, which points down. Calling the turned side `w`, the four corners are:
+
+- `p`
+- `q`, which is `p + v`
+- `q + w`
+- `p + w`
+
+`p` and `q` are trees already, so I only check `p + w` and `q + w`.
+
+Every square would now be found four times, once from each side. Walking around a square clockwise, its four sides are `v` turned 0, 1, 2 and 3 quarter turns. Exactly one of those points right, or right and down, which means `a >= 0` and `b > 0`. I skip every pair that fails that test, so each square is counted from one side only. This does the same job as counting only from the top-left corner in Part 1.
+
+Part 1's squares are the case where `a` is 0, so Part 2 counts them too.
+
+The pair loop compares every tree with every other tree. The map is small enough that it still runs in milliseconds.
+
+Part 2 uses two more helpers:
+
+- `findAll(true)` on my `Grid` lists the position of every tree.
+- `add` from `lib/grid/point` adds two `[row, col]` points, which gives me `p + w` and `q + w`.
+
+## Refactor: one loop for both parts
+
+Part 1's squares are the Part 2 squares where `a` is 0, so I replaced both solutions with one `countSquares` function. Part 1 calls it with `alignedOnly` set to `true`, and Part 2 calls it with `false`.
+
+`findAll` lists the trees row by row, left to right. Every tree `q` with `a >= 0` and `b > 0` comes after `p` in that list, so the inner loop starts at the next tree instead of the first one. That halves the pairs to check. For Part 1, once `q` is on a lower row, `a` is above 0 for every tree left in the list, so the loop stops there.
+
+Both parts got about twice as fast, and there is now one counting rule to understand instead of two.
+
+## Imports
+
+```ts
+import { parseGrid } from "@lib/grid/grid-parse";
+import { add, type Point } from "@lib/grid/point";
+```
+
+## Shared code
+
+```ts
+const countSquares = (input: string, alignedOnly: boolean) => {
+  const grid = parseGrid(input, (ch) => ch === "#");
+  const trees = grid.findAll(true);
+  let total = 0;
+  for (let i = 0; i < trees.length; i++) {
+    const p = trees[i]!;
+    // findAll is row-major, so every q with a >= 0 and b > 0 comes after p.
+    for (let j = i + 1; j < trees.length; j++) {
+      const q = trees[j]!;
+      const a = q[0] - p[0];
+      const b = q[1] - p[1];
+      if (alignedOnly && a > 0) break;
+      if (b <= 0) continue;
+      const w: Point = [b, -a];
+      if (grid.get(add(p, w)) && grid.get(add(q, w))) {
+        total++;
+      }
+    }
+  }
+  return total;
+};
+```
+
+## Part 1
+
+```ts
+const part1 = (input: string) => countSquares(input, true);
+```
+
+## Part 2
+
+```ts
+const part2 = (input: string) => countSquares(input, false);
+```

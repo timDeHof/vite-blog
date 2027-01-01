@@ -4,7 +4,7 @@
         <title>Tim's Blog</title>
         <link>https://blog.timdehof.dev</link>
         <description>A blog about my life and software development</description>
-        <lastBuildDate>Fri, 01 Jan 2027 16:18:29 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 01 Jan 2027 16:21:07 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>Feed for Node.js</generator>
         <language>en</language>
@@ -15,6 +15,66 @@
         </image>
         <copyright>All rights reserved 2027, Timothy DeHof</copyright>
         <atom:link href="https://blog.timdehof.dev/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 6: Obscured Airfield]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-6</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-6</guid>
+            <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I stored the wiring as a map from each light to its neighbors, then peeled off the outer ring of lights again and again until only the middle one was left.]]></description>
+            <content:encoded><![CDATA[I stored the wiring as a map from each light to its neighbors, then peeled off the outer ring of lights again and again until only the middle one was left.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 5: Rhythmic Factory]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-5</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-5</guid>
+            <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I turned each microwave button into a function and searched outward from 0, three presses deep for Part 1 and until no new four-digit numbers turned up for Part 2.]]></description>
+            <content:encoded><![CDATA[I turned each microwave button into a function and searched outward from 0, three presses deep for Part 1 and until no new four-digit numbers turned up for Part 2.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 4: Perilous Pier]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-4</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-4</guid>
+            <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I found the fewest printer instructions for each damaged barcode by trying every pattern length until the known colors agreed, then ran the same search on all the lines joined into one barcode.]]></description>
+            <content:encoded><![CDATA[I found the fewest printer instructions for each damaged barcode by trying every pattern length until the known colors agreed, then ran the same search on all the lines joined into one barcode.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 3: Foggy Forest]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-3</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-3</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I counted squares of trees in a grid with one loop over pairs of trees, where Part 1 keeps only the squares that aren't tilted.]]></description>
+            <content:encoded><![CDATA[I counted squares of trees in a grid with one loop over pairs of trees, where Part 1 keeps only the squares that aren't tilted.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 2: Fulminating Farmland]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-2</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-2</guid>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I followed a robot around a ring of six colored waypoints, then reordered its program so every move went as far as possible.]]></description>
+            <content:encoded><![CDATA[I followed a robot around a ring of six colored waypoints, then reordered its program so every move went as far as possible.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Advent of Code 2026, Day 1: Dusty Shed]]></title>
+            <link>https://blog.timdehof.dev/blog/advent-of-code-2026-day-1</link>
+            <guid>https://blog.timdehof.dev/blog/advent-of-code-2026-day-1</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I counted how often each number appears, sorted the numbers from most to least common, and multiplied the three at the top for Part 1 and the three at the bottom for Part 2.]]></description>
+            <content:encoded><![CDATA[I counted how often each number appears, sorted the numbers from most to least common, and multiplied the three at the top for Part 1 and the three at the bottom for Part 2.]]></content:encoded>
+            <author>timdehof@gmail.com (Timothy DeHof)</author>
+            <enclosure url="https://blog.timdehof.dev/avatar-tim.png" length="0" type="image/png"/>
+        </item>
         <item>
             <title><![CDATA[ReelWatch - Movie Watchlist]]></title>
             <link>https://blog.timdehof.dev/blog/reelwatch-movie-watchlist</link>
