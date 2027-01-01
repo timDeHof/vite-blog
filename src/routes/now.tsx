@@ -3,7 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { Helmet } from 'react-helmet-async';
 
 // Last updated timestamp - update this when making significant changes
-const LAST_UPDATED = new Date('2026-03-07');
+const LAST_UPDATED = new Date('2027-01-01');
 
 /**
  * Renders the "Now" page that presents current focus, learning journey, technical skills, goals, and connection links.
@@ -28,7 +28,7 @@ function NowPage() {
           </div>
         </div>
         <p className="text-muted-foreground text-sm mt-2 mb-8">
-          Last updated: {LAST_UPDATED.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          Last updated: {LAST_UPDATED.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
         </p>
         <hr className="my-8" />
 
@@ -36,16 +36,14 @@ function NowPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4">Current Focus</h2>
             <p className="text-muted-foreground text-lg">
-              I'm currently enrolled in the <strong>AWS Cloud Institute's Cloud Application Developer</strong> curriculum.
-              This comprehensive program is helping me develop enterprise-ready cloud computing skills with a focus on
-              building scalable, cloud-native applications.
+              I graduated from the <strong>AWS Cloud Institute's Cloud Application Developer</strong> program in June 2026.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold mb-4">Learning Journey</h2>
             <p className="text-muted-foreground text-lg mb-4">
-              My AWS Cloud Institute curriculum covers:
+              My AWS Cloud Institute curriculum covered:
             </p>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground">
               <li>Software Development Fundamentals</li>
@@ -109,7 +107,6 @@ function NowPage() {
           <section>
             <h2 className="text-2xl font-bold mb-4">Goals</h2>
             <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-              <li>Complete AWS Cloud Institute Cloud Application Developer certification</li>
               <li>Build and deploy serverless applications on AWS</li>
               <li>Write technical blog posts about cloud development</li>
               <li>Contribute to open-source projects</li>
