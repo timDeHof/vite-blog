@@ -49,7 +49,7 @@ function BlogPage() {
 				<title>Blog</title>
 				<meta
 					name='description'
-					content='My ramblings on all things software engineering.'
+					content='Advent of Code solutions in TypeScript, and write-ups of real bugs and projects.'
 				/>
 			</Helmet>
 
@@ -60,7 +60,8 @@ function BlogPage() {
 							Blog
 						</h1>
 						<p className='text-xl text-muted-foreground'>
-							My ramblings on all things software engineering.
+							Advent of Code solutions in TypeScript, and{' '}
+							<span className='whitespace-nowrap'>write-ups</span> of real bugs and projects.
 						</p>
 					</div>
 				</div>

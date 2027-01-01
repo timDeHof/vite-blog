@@ -65,7 +65,7 @@ function BlogPost() {
 
 			<div className='container max-w-6xl py-6'>
 				<div className='grid grid-cols-1 lg:grid-cols-4 gap-8'>
-					<article className='lg:col-span-3 prose dark:prose-invert'>
+					<article className='lg:col-span-3 prose dark:prose-invert text-pretty prose-headings:text-balance prose-p:max-w-[56ch] prose-li:max-w-[56ch]'>
 						{post.cover && <CoverImage src={post.cover.src} alt={post.title} />}
 						<h1 className='mb-2'>{post.title}</h1>
 						<div className='flex flex-wrap gap-2 mb-2'>

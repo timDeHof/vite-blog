@@ -25,7 +25,7 @@ export const MainNav = () => {
             key={item.href}
             to={item.href}
             className=
-              '[&.active]:text-foreground text-foreground/60 text-sm font-medium transition-colors hover:text-primary hidden sm:inline-block'
+              '[&.active]:text-foreground text-foreground/70 text-sm font-medium transition-colors hover:text-primary hidden sm:inline-block'
           >
             {item.title}
           </Link>

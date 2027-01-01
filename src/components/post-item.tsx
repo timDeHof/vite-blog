@@ -21,14 +21,14 @@ export const PostItem = ({
 	return (
 		<article className='flex flex-col gap-2 border-border border-b py-3'>
 			<div>
-				<h2 className='text-2xl font-bold'>
+				<h2 className='text-2xl font-bold text-balance'>
 					<a href={"/" + slug}>{title}</a>
 				</h2>
 			</div>
-			<div className='flex gap-2'>
+			<div className='flex flex-wrap gap-2'>
 				{tags && tags.map((tag) => <Tag key={tag} tag={tag} />)}
 			</div>
-			<div className='max-w-none text-muted-foreground'>{description}</div>
+			<div className='max-w-[56ch] text-muted-foreground text-pretty'>{description}</div>
 			<div className='flex justify-between items-center'>
 				<dl>
 					<dt className='sr-only'>Published On</dt>

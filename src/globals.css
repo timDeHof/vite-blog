@@ -11,7 +11,7 @@
     --secondary-foreground: 35 40% 12%;
 
     --accent: 171 68% 45%;        /* Seafoam */
-    --accent-foreground: 0 0% 98%;
+    --accent-foreground: 201 100% 12%;
 
     /* Background Layers */
     --background: 35 30% 98%;     /* Sand tinted white */
@@ -25,7 +25,7 @@
 
     /* UI Elements */
     --muted: 35 30% 94%;          /* Muted sand */
-    --muted-foreground: 35 20% 45%;
+    --muted-foreground: 35 20% 39%;
     --border: 35 30% 88%;
     --input: 35 30% 88%;
     --ring: 201 100% 36%;
