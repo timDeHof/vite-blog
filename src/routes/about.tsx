@@ -34,9 +34,10 @@ function AboutPage() {
             </p>
           </div>
           <p className="text-muted-foreground text-lg py-4">
-            As a full-stack developer, I have a passion for creating dynamic and
-            responsive websites. I am a self-taught developer with a strong
-            background in both frontend and backend development.
+            I&apos;m a full-stack engineer in Jacksonville, FL. I worked in
+            manufacturing engineering for seven years before I moved into
+            software. I maintain shadcn-timeline, an open-source React component
+            with more than 300 GitHub stars.
           </p>
         </div>
       </div>
