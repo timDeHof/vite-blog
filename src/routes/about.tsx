@@ -33,7 +33,7 @@ function AboutPage() {
               Software Developer
             </p>
           </div>
-          <p className="text-muted-foreground text-lg py-4">
+          <p className="max-w-[56ch] text-muted-foreground text-lg text-pretty py-4">
             I&apos;m a full-stack engineer in Jacksonville, FL. I worked in
             manufacturing engineering for seven years before I moved into
             software. I maintain shadcn-timeline, an open-source React component

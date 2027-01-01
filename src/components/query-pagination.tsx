@@ -52,10 +52,14 @@ export function QueryPagination({ totalPages, className, search }: QueryPaginati
             <Link
               to="."
               {...createPageURL(index + 1)}
-              className={
-                index + 1 === currentPage ? 'active-class' : 'inactive-class'
-              }
-            />
+              aria-label={`Page ${index + 1}`}
+              className={buttonVariants({
+                variant: index + 1 === currentPage ? "outline" : "ghost",
+                size: "icon",
+              })}
+            >
+              {index + 1}
+            </Link>
           </PaginationItem>
         ))}
         {nextPage <= totalPages && (

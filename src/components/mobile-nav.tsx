@@ -45,7 +45,7 @@ export function MobileNav() {
             href={siteConfig.links.github}
             target='_blank'
             rel='noreferrer'
-            className="text-foreground/60 transition-colors hover:text-primary"
+            className="text-foreground/70 transition-colors hover:text-primary"
           >
             GitHub
           </a>
@@ -53,7 +53,7 @@ export function MobileNav() {
             href={siteConfig.links.twitter}
             target='_blank'
             rel='noreferrer'
-            className="text-foreground/60 transition-colors hover:text-primary"
+            className="text-foreground/70 transition-colors hover:text-primary"
           >
             Twitter
           </a>
@@ -92,7 +92,7 @@ function MobileLink({
         onOpenChange?.(false);
       }}
       className={cn(
-        "[&.active]:text-foreground text-foreground/60 text-sm font-medium transition-colors hover:text-primary",
+        "[&.active]:text-foreground text-foreground/70 text-sm font-medium transition-colors hover:text-primary",
         className,
       )}
 
